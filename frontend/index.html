@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDIAN RAIL API — INTERACTIVE DOCS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Noise texture overlay -->
+    <svg class="noise" aria-hidden="true">
+        <filter id="noise-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noise-filter)" opacity="0.03" />
+    </svg>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="hero-eyebrow">NO API KEY REQUIRED · OPEN SOURCE · REAL-TIME DATA</div>
+        <h1 class="hero-title">
+            <span class="line">INDIAN-RAIL API</span>
+        </h1>
+        <p class="hero-sub">Live train data. Scraped from erail.in &amp; confirmtkt.com.</p>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+
+    <!-- ═══ ENDPOINTS ═══ -->
+    <section class="section">
+        <div class="section-label">LIVE ENDPOINTS — EDIT &amp; TEST</div>
+        <div class="endpoints-grid">
+
+            <!-- CARD 1 -->
+            <article class="ep-card" id="card-1" data-path="/trains/getTrain" data-params="trainNo">
+                <div class="ep-num" aria-hidden="true">01</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/getTrain</span>
+                    </div>
+                    <p class="ep-desc">Get details of a specific train by train number.</p>
+                    <div class="ep-full-url" id="url-text-1"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-trainNo-1">TRAIN NO</label>
+                            <input id="input-trainNo-1" type="text" value="12951" oninput="updateUrl(1)"
+                                spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(1)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-1" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="ep-card" id="card-2" data-path="/trains/betweenStations" data-params="from,to">
+                <div class="ep-num" aria-hidden="true">02</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/betweenStations</span>
+                    </div>
+                    <p class="ep-desc">Find all trains running between two stations.</p>
+                    <div class="ep-full-url" id="url-text-2"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-from-2">FROM</label>
+                            <input id="input-from-2" type="text" value="NDLS" oninput="updateUrl(2)" spellcheck="false">
+                        </div>
+                        <div class="input-group">
+                            <label for="input-to-2">TO</label>
+                            <input id="input-to-2" type="text" value="MMCT" oninput="updateUrl(2)" spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(2)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-2" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="ep-card" id="card-3" data-path="/trains/getTrainOn" data-params="from,to,date">
+                <div class="ep-num" aria-hidden="true">03</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/getTrainOn</span>
+                    </div>
+                    <p class="ep-desc">Find trains running between stations on a specific date.</p>
+                    <div class="ep-full-url" id="url-text-3"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-from-3">FROM</label>
+                            <input id="input-from-3" type="text" value="NDLS" oninput="updateUrl(3)" spellcheck="false">
+                        </div>
+                        <div class="input-group">
+                            <label for="input-to-3">TO</label>
+                            <input id="input-to-3" type="text" value="MMCT" oninput="updateUrl(3)" spellcheck="false">
+                        </div>
+                        <div class="input-group">
+                            <label for="input-date-3">DATE (DD-MM-YYYY)</label>
+                            <input id="input-date-3" type="text" value="15-08-2026" oninput="updateUrl(3)"
+                                spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(3)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-3" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="ep-card" id="card-4" data-path="/trains/getRoute" data-params="trainNo">
+                <div class="ep-num" aria-hidden="true">04</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/getRoute</span>
+                    </div>
+                    <p class="ep-desc">Get the complete stop-by-stop route of a train.</p>
+                    <div class="ep-full-url" id="url-text-4"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-trainNo-4">TRAIN NO</label>
+                            <input id="input-trainNo-4" type="text" value="12951" oninput="updateUrl(4)"
+                                spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(4)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-4" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 5 -->
+            <article class="ep-card" id="card-5" data-path="/trains/stationLive" data-params="code">
+                <div class="ep-num" aria-hidden="true">05</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/stationLive</span>
+                    </div>
+                    <p class="ep-desc">Get live arrival/departure status for a station.</p>
+                    <div class="ep-full-url" id="url-text-5"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-code-5">STATION CODE</label>
+                            <input id="input-code-5" type="text" value="NDLS" oninput="updateUrl(5)" spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(5)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-5" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 6 -->
+            <article class="ep-card" id="card-6" data-path="/trains/pnrstatus" data-params="pnr">
+                <div class="ep-num" aria-hidden="true">06</div>
+                <div class="ep-main">
+                    <div class="ep-meta">
+                        <span class="badge">GET</span>
+                        <span class="ep-path">/trains/pnrstatus</span>
+                    </div>
+                    <p class="ep-desc">Check PNR booking status. Requires a valid 10-digit PNR.</p>
+                    <div class="ep-full-url" id="url-text-6"></div>
+                    <div class="params-editor">
+                        <div class="input-group">
+                            <label for="input-pnr-6">PNR NUMBER</label>
+                            <input id="input-pnr-6" type="text" value="2463769188" oninput="updateUrl(6)"
+                                spellcheck="false">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runTest(6)"><span>▶ RUN REQUEST</span></button>
+                    <div id="res-6" class="response-box" style="display:none">
+                        <div class="res-header">RESPONSE</div>
+                        <pre><code class="language-json"></code></pre>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER MARQUEE ═══ -->
+    <footer class="footer-marquee">
+        <div class="marquee-track accent-marquee">
+            <div class="marquee-inner fast">
+                <span>BUILT WITH NODE.JS</span>
+                <span class="dot">✦</span>
+                <span>EXPRESS.JS API</span>
+                <span class="dot">✦</span>
+                <span>CHEERIO SCRAPER</span>
+                <span class="dot">✦</span>
+                <span>OPEN SOURCE</span>
+                <span class="dot">✦</span>
+                <span>BUILT WITH NODE.JS</span>
+                <span class="dot">✦</span>
+                <span>EXPRESS.JS API</span>
+                <span class="dot">✦</span>
+                <span>CHEERIO SCRAPER</span>
+                <span class="dot">✦</span>
+                <span>OPEN SOURCE</span>
+                <span class="dot">✦</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
