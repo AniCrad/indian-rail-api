@@ -1,5 +1,6 @@
 import express from "express";
 import { config } from "dotenv";
+import cors from "cors";
 import home from "./routes/home.js";
 import gettrain from "./routes/getTrains.js";
 import path from "path";
@@ -14,6 +15,7 @@ config();
 const PORT = process.env.PORT || 3000;
 const app = express();
 
+app.use(cors()); // Allow any local project to call this API
 app.use(express.static(path.join(__dirname, 'frontend')));
 
 app.use("/api/home", home);
