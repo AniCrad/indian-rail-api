@@ -66,7 +66,8 @@ class Prettify {
   }
 
   getDayOnDate(DD, MM, YYYY) {
-    let date = new Date(YYYY, MM, DD);
+    // JavaScript months are zero-indexed; API input uses 01 through 12.
+    let date = new Date(YYYY, Number(MM) - 1, DD);
     let day =
       date.getDay() >= 0 && date.getDay() <= 2
         ? date.getDay() + 4

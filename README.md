@@ -18,7 +18,7 @@ To get a local copy up and running follow these simple steps.
 
 ### Prerequisites
 
-In order to get a copy of the project you will require you to have Node.js (v14+) and the NPM package manager installed. If you don't have it, you can download the latest version of Node.js from the [official website](https://nodejs.org/en/download/) which also installs the NPM package manager by default.
+In order to get a copy of the project you will require you to have Node.js (v18+) and the NPM package manager installed. If you don't have it, you can download the latest version of Node.js from the [official website](https://nodejs.org/en/download/) which also installs the NPM package manager by default.
 
 ### Installation
 
